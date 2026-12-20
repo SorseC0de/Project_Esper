@@ -1,5 +1,5 @@
 // Each player slides in from beyond the right edge over its own stretch of the lineup's scroll, left to right;
-// the opening banner and chevrons fade out over the first stretch, and the tagline and Kickstarter banner fade in as the row completes.
+// the chevrons fade out over the first stretch, and the tagline and TRY FOR FREE fade in as the row completes.
 (() => {
   const lineup = document.getElementById("lineup");
   const art = lineup.querySelector(".lineup-art");
@@ -27,7 +27,7 @@
     const progress = clamp(-lineup.getBoundingClientRect().top / scrollable);
     const openingShown = 1 - clamp(progress / openingFadeLength);
     opening.style.opacity = openingShown;
-    // Only the block that's showing takes clicks, so the banner's link under the cursor is the one seen.
+    // Only the block that's showing takes clicks, so the link under the cursor is the one seen.
     opening.style.pointerEvents = openingShown > 0.5 ? "auto" : "none";
     if (reduceMotion) { finale.style.opacity = 1; finale.style.pointerEvents = "auto"; return; }
     const finaleShown = easeOut(clamp((progress - finaleFadeStart) / (1 - finaleFadeStart)));
@@ -42,7 +42,7 @@
     }
   }
   // The pinned screen keeps its full height under the finale; on a tall screen that leaves empty space before the
-  // teaser, so the teaser is pulled up to sit a fixed gap under the banner.
+  // teaser, so the teaser is pulled up to sit a fixed gap under the finale.
   function placeTeaser() {
     const finaleRect = finale.getBoundingClientRect();
     const finaleShift = new DOMMatrixReadOnly(getComputedStyle(finale).transform).m42;
